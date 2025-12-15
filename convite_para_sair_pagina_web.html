@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convite Especial 💖</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(180deg, #ffccd5, #ffe6eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      padding: 30px 25px 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      text-align: center;
+      width: 90%;
+      max-width: 350px;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      font-size: 22px;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      position: relative;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px 0;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    #sim {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #nao {
+      background-color: #f1f1f1;
+      color: #555;
+      position: relative;
+    }
+
+    .mensagem {
+      margin-top: 25px;
+      font-size: 16px;
+      color: #333;
+      display: none;
+    }
+
+    .heart {
+      font-size: 40px;
+      margin-top: 15px;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Você aceita sair comigo? 💌</h1>
+
+    <div class="buttons">
+      <button id="sim">Sim 😊</button>
+      <button id="nao">Não 😅</button>
+    </div>
+
+    <div class="mensagem" id="mensagem">
+      <p>Então combinado! 😊</p>
+      <p>Vai ser muito especial ✨</p>
+      <div class="heart">💖</div>
+    </div>
+  </div>
+
+  <script>
+    const botaoNao = document.getElementById('nao');
+    const botaoSim = document.getElementById('sim');
+    const mensagem = document.getElementById('mensagem');
+
+    botaoNao.addEventListener('touchstart', mover);
+    botaoNao.addEventListener('mouseover', mover);
+
+    function mover() {
+      const maxX = 200;
+      const maxY = 150;
+      const x = Math.random() * maxX - maxX / 2;
+      const y = Math.random() * maxY - maxY / 2;
+      botaoNao.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    botaoSim.addEventListener('click', () => {
+      mensagem.style.display = 'block';
+      document.querySelector('.buttons').style.display = 'none';
+    });
+  </script>
+</body>
+</html>
